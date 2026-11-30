@@ -4,9 +4,10 @@
 > Constats vérifiés dans le code, pas d'hypothèses.
 > Les références sont au format `fichier:ligne`.
 >
-> **Dernière vérification : 2026-09-14** — les 4 problèmes de fond et les
-> défauts secondaires #7, #8 ont été corrigés. Voir les descriptions pour les
-> détails de chaque correctif.
+> **Dernière vérification : 2026-11-30** — les 4 problèmes de fond et les
+> défauts secondaires #7, #8 ont été corrigés. Un second passage (branche
+> `fix/recommandations`) a complété le contenu, les assets, le SEO, le formulaire
+> et la documentation ; voir la section finale.
 
 ---
 
@@ -173,3 +174,28 @@ Toutes corrigées le 2026-09-14 :
 2. ✅ **Rendre le fallback IA transparent** — flag `simulated`, logs serveur, badge UI.
 3. ✅ **Limiter le débit** sur `/api/chat` et `/api/contact` — middleware maison glissant.
 4. ✅ **Ajouter des tests** — 18 tests `node:test` couvrant auth, validation, CRUD, chat.
+
+---
+
+## Passage du 2026-11-30 (branche `fix/recommandations`)
+
+- **Contenu** : ajout du projet LocalMweet (captures de l'ancienne branche `master`) dans
+  `src/LanguageContext.tsx`, avec galerie de trois vues dans `Projects.tsx`. Liens GitHub,
+  LinkedIn et Facebook alignés sur les profils réels du dépôt.
+- **CV interactif** : téléphone réel, certifications Coursera remplacées par les quatre
+  certifications vérifiables (avec identifiants), références fictives retirées
+  (`src/components/CVPage.tsx`). Les PDF statiques de `docs/cv/` restent à régénérer.
+- **Assets** : les anciennes images de `master` ont été restaurées puis branchées dans la
+  version React, aux emplacements d'origine : `src/profil.jpg` (hero et CV),
+  `src/T2.0.png` (favicon, copié dans `public/`), `certif/*.png` (cartes et visionneuse des
+  certifications) et `proj/localMweet-*.png` (carte et galerie du projet LocalMweet).
+  Chargement en `lazy` et PDF des certifications téléchargeables depuis la visionneuse
+  (`Certifications.tsx`).
+- **Formulaire** : honeypot `website` ajouté côté client (`Contact.tsx`) et rejeté côté serveur
+  (`server.ts`), avec un test dédié dans `tests/api.test.ts`. Aucune donnée de contact n'est
+  stockée dans `localStorage` : persistance SQLite uniquement.
+- **SEO** : `index.html` complété (langue `fr`, canonical, Open Graph, Twitter Card,
+  `theme-color`, favicon `T2.0.png`), avec `public/T2.0.png` et `public/og-image.webp`
+  compatibles avec le `base` Vite de GitHub Pages.
+- **Documentation** : `README.md` remplacé par une documentation réelle du projet et de sa
+  configuration.

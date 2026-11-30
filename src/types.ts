@@ -5,6 +5,8 @@ export interface Project {
   techStack: string[];
   githubUrl?: string;
   demoUrl?: string;
+  image: string;
+  gallery?: string[];
   category: "Web" | "Mobile" | "Fullstack" | "Impact Social";
 }
 
@@ -35,6 +37,7 @@ export interface Certification {
   url?: string;
   image?: string;
   largeImage?: string;
+  gallery?: string[];
   pdfPath?: string;
 }
 

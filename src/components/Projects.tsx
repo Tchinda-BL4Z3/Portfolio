@@ -128,6 +128,8 @@ export default function Projects() {
                     alt={project.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div className="absolute top-4 left-4 pt-[1px]">
                     <span className="inline-block px-2.5 py-1 text-[9px] font-bold font-mono tracking-wider uppercase bg-white/95 backdrop-blur-xs text-slate-800 border border-slate-150 rounded-lg shadow-sm">
@@ -173,6 +175,21 @@ export default function Projects() {
                   <p className="font-sans text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                     {project.description}
                   </p>
+
+                  {project.gallery && project.gallery.length > 0 && (
+                    <div className="grid grid-cols-3 gap-1.5 mb-4">
+                      {project.gallery.map((src, index) => (
+                        <img
+                          key={src}
+                          src={src}
+                          alt={`${project.title} — ${index + 1}`}
+                          className="aspect-video w-full object-cover rounded-lg border border-slate-200"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
 

@@ -633,7 +633,11 @@ app.delete("/api/blog/:id", rateLimit({ windowMs: 60_000, max: 10 }), requireAdm
 
 // Contact form: persist every submission and forward by email when SMTP is configured
 app.post("/api/contact", rateLimit({ windowMs: 60_000, max: 10 }), (req, res) => {
-  const { name, email, subject, message } = req.body || {};
+  const { name, email, subject, message, website } = req.body || {};
+  // Honeypot : the hidden field is always empty for a real visitor.
+  if (typeof website === "string" && website.trim() !== "") {
+    return res.status(400).json({ error: "Soumission refusée." });
+  }
   if (!name || !email || !message) {
     return res.status(400).json({ error: "Veuillez fournir un nom, un e-mail et un message." });
   }

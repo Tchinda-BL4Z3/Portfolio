@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { ArrowLeft, Mail, Phone, MapPin, Github, Linkedin, Printer, User, Sun, Moon } from "lucide-react";
 import { useLanguage } from "../LanguageContext";
-import profilePhoto from "../assets/images/pierre_portrait_photo.webp";
+import profilePhoto from "../profil.jpg";
 
 interface CVPageProps {
   onBack: () => void;
@@ -81,10 +81,10 @@ export default function CVPage({ onBack }: CVPageProps) {
       contacts: [
         { icon: "user", label: "Pierre Tchinda", value: "Pierre Tchinda" },
         { icon: "mail", label: "Email", value: "pierre.tchinda@facsciences-uy1.cm", href: "mailto:pierre.tchinda@facsciences-uy1.cm" },
-        { icon: "phone", label: "Téléphone", value: "+237 600-000-000", href: "tel:+237600000000" },
+        { icon: "phone", label: "Téléphone", value: "+237 681079026", href: "tel:+237681079026" },
         { icon: "pin", label: "Adresse", value: "Yaoundé, Cameroun" },
-        { icon: "github", label: "GitHub", value: "github.com/pierre-tchinda", href: "https://github.com/pierre-tchinda" },
-        { icon: "linkedin", label: "LinkedIn", value: "linkedin.com/in/pierre-tchinda", href: "https://linkedin.com/in/pierre-tchinda" }
+        { icon: "github", label: "GitHub", value: "github.com/Tchinda-BL4Z3", href: "https://github.com/Tchinda-BL4Z3" },
+        { icon: "linkedin", label: "LinkedIn", value: "linkedin.com/in/tchinda-fogang-pierre-legrand-869330350", href: "https://www.linkedin.com/in/tchinda-fogang-pierre-legrand-869330350/" }
       ],
       skillsItems: [
         { name: "TypeScript / JavaScript", rating: 5 },
@@ -172,13 +172,13 @@ export default function CVPage({ onBack }: CVPageProps) {
         }
       ],
       certItems: [
-        { name: "Google Cybersecurity Professional Certificate", org: "Coursera / Google", year: "2025" },
-        { name: "Meta Front-End Developer Specialization", org: "Coursera / Meta", year: "2025" },
-        { name: "IBM Cybersecurity Analyst Professional Certificate", org: "Coursera / IBM", year: "2025" }
+        { name: "HTML and CSS in depth", org: "Meta (Coursera)", year: "ID YSFMHPJLFWQ8" },
+        { name: "AI Fundamentals", org: "Google (Coursera)", year: "ID YY5XVWYEGXM0" },
+        { name: "Programming with Java", org: "Amazon (Coursera)", year: "ID 7YD2H6OK7U2O" },
+        { name: "Automation and Scripting with Python", org: "Microsoft (Coursera)", year: "ID W3A9DBZ8IJHQ" }
       ],
       references: [
-        { name: "Dr. Jean-Bosco T.", role: "Directeur de Département Informatique", phone: "+237 600-000-000" },
-        { name: "M. Sylvain K.", role: "Chef de projet Sécurité", phone: "+237 611-111-111" }
+        { name: "Références professionnelles", role: "Disponibles sur demande", phone: "Sur demande" }
       ],
       backBtn: "Retour au Portfolio",
       printBtn: "Imprimer / Enregistrer PDF",
@@ -201,10 +201,10 @@ export default function CVPage({ onBack }: CVPageProps) {
       contacts: [
         { icon: "user", label: "Pierre Tchinda", value: "Pierre Tchinda" },
         { icon: "mail", label: "Email", value: "pierre.tchinda@facsciences-uy1.cm", href: "mailto:pierre.tchinda@facsciences-uy1.cm" },
-        { icon: "phone", label: "Phone", value: "+237 600-000-000", href: "tel:+237600000000" },
+        { icon: "phone", label: "Phone", value: "+237 681079026", href: "tel:+237681079026" },
         { icon: "pin", label: "Address", value: "Yaoundé, Cameroon" },
-        { icon: "github", label: "GitHub", value: "github.com/pierre-tchinda", href: "https://github.com/pierre-tchinda" },
-        { icon: "linkedin", label: "LinkedIn", value: "linkedin.com/in/pierre-tchinda", href: "https://linkedin.com/in/pierre-tchinda" }
+        { icon: "github", label: "GitHub", value: "github.com/Tchinda-BL4Z3", href: "https://github.com/Tchinda-BL4Z3" },
+        { icon: "linkedin", label: "LinkedIn", value: "linkedin.com/in/tchinda-fogang-pierre-legrand-869330350", href: "https://www.linkedin.com/in/tchinda-fogang-pierre-legrand-869330350/" }
       ],
       skillsItems: [
         { name: "TypeScript / JavaScript", rating: 5 },
@@ -292,13 +292,13 @@ export default function CVPage({ onBack }: CVPageProps) {
         }
       ],
       certItems: [
-        { name: "Google Cybersecurity Professional Certificate", org: "Coursera / Google", year: "2025" },
-        { name: "Meta Front-End Developer Specialization", org: "Coursera / Meta", year: "2025" },
-        { name: "IBM Cybersecurity Analyst Professional Certificate", org: "Coursera / IBM", year: "2025" }
+        { name: "HTML and CSS in depth", org: "Meta (Coursera)", year: "ID YSFMHPJLFWQ8" },
+        { name: "AI Fundamentals", org: "Google (Coursera)", year: "ID YY5XVWYEGXM0" },
+        { name: "Programming with Java", org: "Amazon (Coursera)", year: "ID 7YD2H6OK7U2O" },
+        { name: "Automation and Scripting with Python", org: "Microsoft (Coursera)", year: "ID W3A9DBZ8IJHQ" }
       ],
       references: [
-        { name: "Dr. Jean-Bosco T.", role: "Head of Computer Science Dept", phone: "+237 600-000-000" },
-        { name: "Mr. Sylvain K.", role: "Lead Cybersecurity Officer", phone: "+237 611-111-111" }
+        { name: "Professional references", role: "Available upon request", phone: "Upon request" }
       ],
       backBtn: "Back to Portfolio",
       printBtn: "Print / Save PDF",

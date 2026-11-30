@@ -9,6 +9,8 @@ export default function Contact() {
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
+  // Honeypot : champ invisible pour les bots, toujours vide pour un vrai visiteur.
+  const [website, setWebsite] = useState("");
   const [isSent, setIsSent] = useState(false);
   const [isError, setIsError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -27,7 +29,7 @@ export default function Contact() {
       const res = await fetch(apiUrl("/api/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, subject, message }),
+        body: JSON.stringify({ name, email, subject, message, website }),
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
@@ -123,7 +125,7 @@ export default function Contact() {
 
                 {/* Facebook Box */}
                 <a
-                  href="https://facebook.com/pierre.tchinda"
+                  href="https://web.facebook.com/profile.php?id=61585979130909&locale=fr_FR"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between p-3 bg-slate-50 hover:bg-blue-50/50 rounded-xl border border-slate-200 hover:border-blue-200 transition-all text-slate-700 hover:text-blue-700 cursor-pointer text-xs font-semibold font-sans group"
@@ -137,7 +139,7 @@ export default function Contact() {
 
                 {/* LinkedIn Box */}
                 <a
-                  href="https://linkedin.com/in/pierre-tchinda"
+                  href="https://www.linkedin.com/in/tchinda-fogang-pierre-legrand-869330350/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between p-3 bg-slate-50 hover:bg-teal-50/50 rounded-xl border border-slate-200 hover:border-teal-200 transition-all text-slate-700 hover:text-teal-700 cursor-pointer text-xs font-semibold font-sans group"
@@ -146,12 +148,12 @@ export default function Contact() {
                     <Linkedin className="w-4 h-4 text-sky-600 group-hover:scale-110 transition-transform" />
                     <span>LinkedIn</span>
                   </div>
-                  <span className="font-mono text-[10px] text-slate-400">@pierre-tchinda</span>
+                  <span className="font-mono text-[10px] text-slate-400">@Tchinda-BL4Z3</span>
                 </a>
 
                 {/* GitHub Box */}
                 <a
-                  href="https://github.com/pierre-tchinda"
+                  href="https://github.com/Tchinda-BL4Z3"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between p-3 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 hover:border-slate-300 transition-all text-slate-700 hover:text-slate-900 cursor-pointer text-xs font-semibold font-sans group"
@@ -160,7 +162,7 @@ export default function Contact() {
                     <Github className="w-4 h-4 text-slate-700 group-hover:scale-110 transition-transform" />
                     <span>GitHub Code Pool</span>
                   </div>
-                  <span className="font-mono text-[10px] text-slate-400">@pierre-tchinda</span>
+                  <span className="font-mono text-[10px] text-slate-400">@Tchinda-BL4Z3</span>
                 </a>
               </div>
             </div>
@@ -251,6 +253,19 @@ export default function Contact() {
                     onChange={(e) => setMessage(e.target.value)}
                     rows={5}
                     className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-450 focus:outline-none focus:border-teal-500 transition-colors resize-none leading-relaxed"
+                  />
+                </div>
+
+                <div className="absolute -left-[9999px]" aria-hidden="true">
+                  <label htmlFor="contact-website">Laisser ce champ vide</label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
                   />
                 </div>
 

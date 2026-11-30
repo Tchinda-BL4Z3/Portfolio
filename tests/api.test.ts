@@ -327,6 +327,16 @@ describe("POST /api/contact", () => {
     assert.equal(res.status, 400);
   });
 
+  it("returns 400 when the honeypot field is filled", async () => {
+    const res = await api("POST", "/api/contact", {
+      name: "Bot",
+      email: "bot@test.com",
+      message: "Spam",
+      website: "https://spam.example",
+    });
+    assert.equal(res.status, 400);
+  });
+
   it("stores valid contact", async () => {
     const res = await api("POST", "/api/contact", {
       name: "Alice",

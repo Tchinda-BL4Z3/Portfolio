@@ -1,7 +1,8 @@
 import React from "react";
 import { Sparkles, ArrowRight, Github, Linkedin, Mail, FileText } from "lucide-react";
 import { useLanguage } from "../LanguageContext";
-import profilePhoto from "../assets/images/pierre_portrait_photo.webp";
+// Ancien portrait de la version statique (master) : src/profil.jpg
+import profilePhoto from "../profil.jpg";
 
 interface HeroProps {
   onChatOpen: () => void;
@@ -85,7 +86,7 @@ export default function Hero({ onChatOpen, onProjectsClick, onViewCV }: HeroProp
             {/* Social connections */}
             <div className="flex items-center gap-5 text-slate-400">
               <a
-                href="https://github.com/pierre-tchinda"
+                href="https://github.com/Tchinda-BL4Z3"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-slate-900 transition-colors cursor-pointer"
@@ -94,7 +95,7 @@ export default function Hero({ onChatOpen, onProjectsClick, onViewCV }: HeroProp
                 <Github className="w-5 h-5" />
               </a>
               <a
-                href="https://linkedin.com/in/pierre-tchinda"
+                href="https://www.linkedin.com/in/tchinda-fogang-pierre-legrand-869330350/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-slate-900 transition-colors cursor-pointer"

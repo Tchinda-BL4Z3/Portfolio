@@ -8,7 +8,24 @@ export default function Certifications() {
   const isFr = language === "FR";
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [viewerCert, setViewerCert] = useState<Certification | null>(null);
+  const [viewerImageIndex, setViewerImageIndex] = useState(0);
   const certificationsData: Certification[] = t("certifications.list");
+
+  const openViewer = (cert: Certification) => {
+    setViewerImageIndex(0);
+    setViewerCert(cert);
+  };
+
+  const viewerImages: string[] = [];
+  if (viewerCert) {
+    if (viewerCert.gallery?.length) {
+      viewerImages.push(...viewerCert.gallery);
+    } else {
+      const main = viewerCert.largeImage || viewerCert.image;
+      if (main) viewerImages.push(main);
+    }
+  }
+  const viewerSrc = viewerImages[Math.min(viewerImageIndex, Math.max(viewerImages.length - 1, 0))];
 
   // Pagination Configuration
   const itemsPerPage = 6;
@@ -64,7 +81,7 @@ export default function Certifications() {
                     cert.image ? "bg-slate-100 cursor-pointer hover:border-teal-400 group/pdf" : "bg-slate-100"
                   }`}
                   onClick={() => {
-                    if (cert.image) setViewerCert(cert);
+                    if (cert.image) openViewer(cert);
                   }}
                 >
                   <img
@@ -117,7 +134,7 @@ export default function Certifications() {
               <div className="mt-2 flex flex-row items-stretch gap-2">
                 {cert.image && (
                   <button
-                    onClick={() => setViewerCert(cert)}
+                    onClick={() => openViewer(cert)}
                     className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-teal-600 text-white font-medium text-xs transition-all cursor-pointer"
                   >
                     <FileText className="w-3.5 h-3.5 text-teal-400" />
@@ -203,23 +220,57 @@ export default function Certifications() {
                     {viewerCert.issuer}
                   </p>
                 </div>
-                <button
-                  onClick={() => setViewerCert(null)}
-                  className="p-2 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-900 rounded-full border border-slate-150 transition-colors cursor-pointer shrink-0"
-                  title={isFr ? "Fermer" : "Close"}
-                  aria-label={isFr ? "Fermer" : "Close"}
-                >
-                  <X className="w-4 h-4" />
-                </button>
+                <div className="flex shrink-0 items-center gap-2">
+                  {viewerCert.pdfPath && (
+                    <a
+                      href={viewerCert.pdfPath}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-slate-900 hover:bg-teal-600 text-white text-xs font-semibold transition-colors"
+                    >
+                      <FileText className="w-3.5 h-3.5 text-teal-400" />
+                      <span>PDF</span>
+                    </a>
+                  )}
+                  <button
+                    onClick={() => setViewerCert(null)}
+                    className="p-2 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-900 rounded-full border border-slate-150 transition-colors cursor-pointer shrink-0"
+                    title={isFr ? "Fermer" : "Close"}
+                    aria-label={isFr ? "Fermer" : "Close"}
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
 
-              {/* Large image only, nothing else */}
-              <div className="flex-1 min-h-[50vh] bg-slate-100 flex items-center justify-center p-3 sm:p-5 overflow-hidden">
+              {/* Anciennes captures du portfolio statique, avec miniatures */}
+              <div className="flex-1 min-h-[50vh] bg-slate-100 flex flex-col items-center justify-center p-3 sm:p-5 overflow-hidden gap-3">
                 <img
-                  src={viewerCert.largeImage || viewerCert.image}
+                  src={viewerSrc}
                   alt={viewerCert.title}
-                  className="max-w-full max-h-[72vh] w-auto h-auto object-contain rounded-lg shadow-md"
+                  className="max-w-full max-h-[68vh] w-auto h-auto object-contain rounded-lg shadow-md"
                 />
+                {viewerImages.length > 1 && (
+                  <div className="flex flex-wrap items-center justify-center gap-2 shrink-0">
+                    {viewerImages.map((src, idx) => (
+                      <button
+                        key={src}
+                        onClick={() => setViewerImageIndex(idx)}
+                        className={`rounded-lg border-2 overflow-hidden transition-colors cursor-pointer ${
+                          idx === viewerImageIndex ? "border-teal-500" : "border-transparent hover:border-slate-300"
+                        }`}
+                        title={`${viewerCert.title} — ${idx + 1}`}
+                      >
+                        <img
+                          src={src}
+                          alt={`${viewerCert.title} — ${idx + 1}`}
+                          className="h-12 w-20 object-cover"
+                          loading="lazy"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>

@@ -3,19 +3,26 @@ import htmlCssPdf from "./certification/Coursera YSFMHPJLFWQ8.pdf";
 import aiFundamentalsPdf from "./certification/Coursera YY5XVWYEGXM0.pdf";
 import programmingJavaPdf from "./certification/Coursera 7YD2H6OK7U2O.pdf";
 import automationPythonPdf from "./certification/Coursera W3A9DBZ8IJHQ.pdf";
-import htmlCssPreview from "./certification/cert_html_css_p.jpg";
-import aiFundamentalsPreview from "./certification/cert_ai_fundamentals_p.jpg";
-import programmingJavaPreview from "./certification/cert_programming_java_p.jpg";
-import automationPythonPreview from "./certification/cert_automation_python_p.jpg";
-import htmlCssHi from "./certification/html_css_hi.jpg";
-import aiFundamentalsHi from "./certification/ai_fund_hi.jpg";
-import programmingJavaHi from "./certification/programming_java_hi.jpg";
-import automationPythonHi from "./certification/automation_python_hi.jpg";
 import portfolioSiteImage from "./assets/images/portfolio_site.webp";
+
+// Anciennes captures de la version statique (master), restaurées à l'identique.
+import certCapture1 from "../certif/Capture d’écran du 2026-02-19 22-37-10.png";
+import certCapture2 from "../certif/Capture d’écran du 2026-02-19 22-37-29.png";
+import certCapture3 from "../certif/Capture d’écran du 2026-02-19 22-38-25.png";
+import certCapture4 from "../certif/Capture d’écran du 2026-02-19 22-39-51.png";
+import certCapture5 from "../certif/Capture d’écran du 2026-02-19 22-42-19.png";
+import localMweetHome from "../proj/localMweet-1.png";
+import localMweetFeed from "../proj/localMweet-2.png";
+import localMweetDetail from "../proj/localMweet-3.png";
+
+// Historique réel du dépôt : profils et dépôt GitHub de la branche `master`.
+const GITHUB_PROFILE = "https://github.com/Tchinda-BL4Z3";
+const GITHUB_PORTFOLIO = "https://github.com/Tchinda-BL4Z3/Portfolio";
 
 const hobbyImages = import.meta.glob("./hobbies/**/*.{jpg,jpeg,png,webp}", {
   eager: true,
-  as: "url",
+  query: "?url",
+  import: "default",
 }) as Record<string, string>;
 
 const HOBBIES: Record<"reading" | "gaming" | "anime", string[]> = {
@@ -188,9 +195,19 @@ export const translations = {
           description: "Site personnel complet : portfolio, blog technique et CV interactif. Développé avec React et TypeScript, il intègre un backend Express avec persistance SQLite, un formulaire de contact sécurisé, un blog alimenté par une API REST et le bilinguisme FR/EN.",
           techStack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Express", "SQLite"],
           category: "Fullstack",
-          githubUrl: "https://github.com/pierre-tchinda/portfolio-blog-dev-fullstack",
+          githubUrl: GITHUB_PORTFOLIO,
           demoUrl: "https://tchinda-fogang.me",
           image: portfolioSiteImage
+        },
+        {
+          id: "pro-2",
+          title: "LocalMweet — portail web locale",
+          description: "Application web de partage de contenus locaux : page d'accueil, fil de publications et vue détaillée. Les trois captures d'écran de l'interface sont conservées dans le dépôt.",
+          techStack: ["HTML", "CSS", "JavaScript", "Responsive"],
+          category: "Web",
+          githubUrl: GITHUB_PROFILE,
+          image: localMweetHome,
+          gallery: [localMweetHome, localMweetFeed, localMweetDetail]
         }
       ]
     },
@@ -210,8 +227,9 @@ title: "HTML and CSS in depth",
           description: "Maîtrise des fondamentaux du développement web : HTML sémantique et accessible, CSS moderne avec Flexbox et Grid, et design responsive adapté à tous les écrans.",
           credentialId: "YSFMHPJLFWQ8",
           url: "https://coursera.org/verify/YSFMHPJLFWQ8",
-          image: htmlCssPreview,
-          largeImage: htmlCssHi,
+          image: certCapture1,
+          largeImage: certCapture1,
+          gallery: [certCapture1, certCapture2],
           pdfPath: htmlCssPdf
         },
         {
@@ -221,8 +239,8 @@ title: "HTML and CSS in depth",
           description: "Introduction pratique à l'intelligence artificielle : principes du machine learning, éthique de l'IA et cas d'usage concrets dans des applications métier.",
           credentialId: "YY5XVWYEGXM0",
           url: "https://coursera.org/verify/YY5XVWYEGXM0",
-          image: aiFundamentalsPreview,
-          largeImage: aiFundamentalsHi,
+          image: certCapture3,
+          largeImage: certCapture3,
           pdfPath: aiFundamentalsPdf
         },
         {
@@ -232,8 +250,8 @@ title: "HTML and CSS in depth",
           description: "Apprentissage complet du langage Java : structures de données essentielles, programmation orientée objet, gestion des exceptions et développement d'applications Java robustes et maintenables.",
           credentialId: "7YD2H6OK7U2O",
           url: "https://coursera.org/verify/7YD2H6OK7U2O",
-          image: programmingJavaPreview,
-          largeImage: programmingJavaHi,
+          image: certCapture4,
+          largeImage: certCapture4,
           pdfPath: programmingJavaPdf
         },
         {
@@ -243,8 +261,8 @@ title: "HTML and CSS in depth",
           description: "Automatisation de tâches avec Python : écriture de scripts robustes, manipulation de fichiers et de données, et automatisation des workflows pour gagner en efficacité.",
           credentialId: "W3A9DBZ8IJHQ",
           url: "https://coursera.org/verify/W3A9DBZ8IJHQ",
-          image: automationPythonPreview,
-          largeImage: automationPythonHi,
+          image: certCapture5,
+          largeImage: certCapture5,
           pdfPath: automationPythonPdf
         }
       ]
@@ -444,9 +462,19 @@ title: "HTML and CSS in depth",
           description: "Complete personal website: portfolio, tech blog and interactive CV. Built with React and TypeScript, it features an Express backend with SQLite persistence, a secure contact form, a blog powered by a REST API and FR/EN bilingual support.",
           techStack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Express", "SQLite"],
           category: "Fullstack",
-          githubUrl: "https://github.com/pierre-tchinda/portfolio-blog-dev-fullstack",
+          githubUrl: GITHUB_PORTFOLIO,
           demoUrl: "https://tchinda-fogang.me",
           image: portfolioSiteImage
+        },
+        {
+          id: "pro-2",
+          title: "LocalMweet — local content portal",
+          description: "Web application for sharing local content: home page, publication feed and detailed view. The three interface screenshots are kept in the repository.",
+          techStack: ["HTML", "CSS", "JavaScript", "Responsive"],
+          category: "Web",
+          githubUrl: GITHUB_PROFILE,
+          image: localMweetHome,
+          gallery: [localMweetHome, localMweetFeed, localMweetDetail]
         }
       ]
     },
@@ -466,8 +494,9 @@ title: "HTML and CSS in depth",
           description: "Mastery of core web development fundamentals: semantic and accessible HTML, modern CSS with Flexbox and Grid, and responsive design for every screen.",
           credentialId: "YSFMHPJLFWQ8",
           url: "https://coursera.org/verify/YSFMHPJLFWQ8",
-          image: htmlCssPreview,
-          largeImage: htmlCssHi,
+          image: certCapture1,
+          largeImage: certCapture1,
+          gallery: [certCapture1, certCapture2],
           pdfPath: htmlCssPdf
         },
         {
@@ -477,8 +506,8 @@ title: "HTML and CSS in depth",
           description: "A practical introduction to artificial intelligence: machine learning principles, AI ethics, and concrete use cases in business applications.",
           credentialId: "YY5XVWYEGXM0",
           url: "https://coursera.org/verify/YY5XVWYEGXM0",
-          image: aiFundamentalsPreview,
-          largeImage: aiFundamentalsHi,
+          image: certCapture3,
+          largeImage: certCapture3,
           pdfPath: aiFundamentalsPdf
         },
         {
@@ -488,8 +517,8 @@ title: "HTML and CSS in depth",
           description: "Comprehensive Java training: essential data structures, object-oriented programming, exception handling, and building robust, maintainable Java applications.",
           credentialId: "7YD2H6OK7U2O",
           url: "https://coursera.org/verify/7YD2H6OK7U2O",
-          image: programmingJavaPreview,
-          largeImage: programmingJavaHi,
+          image: certCapture4,
+          largeImage: certCapture4,
           pdfPath: programmingJavaPdf
         },
         {
@@ -499,8 +528,8 @@ title: "HTML and CSS in depth",
           description: "Task automation with Python: writing robust scripts, handling files and data, and automating workflows to boost efficiency.",
           credentialId: "W3A9DBZ8IJHQ",
           url: "https://coursera.org/verify/W3A9DBZ8IJHQ",
-          image: automationPythonPreview,
-          largeImage: automationPythonHi,
+          image: certCapture5,
+          largeImage: certCapture5,
           pdfPath: automationPythonPdf
         }
       ]
