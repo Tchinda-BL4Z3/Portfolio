@@ -36,6 +36,28 @@ jobs:
           GITHUB_PAGES: "true"
           VITE_API_BASE: ${{ vars.VITE_API_BASE }}
 
+      - name: Replace old site with a redirect to the new portfolio
+        run: |
+          rm -rf dist
+          mkdir -p dist
+          cat > dist/index.html <<'HTML'
+          <!doctype html>
+          <html lang="fr">
+            <head>
+              <meta charset="utf-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1" />
+              <meta http-equiv="refresh" content="0; url=https://tchinda-fogang.me/" />
+              <link rel="canonical" href="https://tchinda-fogang.me/" />
+              <title>Redirection — Pierre Tchinda</title>
+              <script>window.location.replace("https://tchinda-fogang.me/");</script>
+            </head>
+            <body>
+              <p>Cette ancienne adresse a été déplacée vers
+                <a href="https://tchinda-fogang.me/">le nouveau portfolio</a>.</p>
+            </body>
+          </html>
+          HTML
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
